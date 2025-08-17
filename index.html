@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DVD Katalog</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+  <header>
+    <h1>DVD Katalog</h1>
+    <button id="addBtn" class="primary">Neue DVD</button>
+    <input id="search" placeholder="Suche (Titel, Genre, Schauspieler...)" />
+  </header>
+
+  <main>
+    <section id="formSection" class="card hidden">
+      <h2>DVD erfassen</h2>
+      <form id="dvdForm">
+        <label>Titel<input name="title" required></label>
+        <label>Genre<input name="genre"></label>
+        <label>Erscheinungs-Jahr<input name="year" type="number" min="1888" max="2100"></label>
+        <label>Hauptdarsteller<input name="actors"></label>
+        <label>Musik komponiert von<input name="music"></label>
+        <label>Filmlänge (Min)<input name="length" type="number" min="1"></label>
+        <label>Drehort<input name="location"></label>
+        <label>Regal-Nr.<input name="shelf"></label>
+        <label>Cover-Foto<input name="cover" type="file" accept="image/*"></label>
+        <div class="form-actions">
+          <button type="submit" class="primary">Speichern</button>
+          <button type="button" id="cancelBtn">Abbrechen</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="listSection" class="card">
+      <h2>Meine DVDs <span id="count">(0)</span></h2>
+      <div id="filters">
+        <select id="filterYear"><option value="">Alle Jahre</option></select>
+        <select id="filterGenre"><option value="">Alle Genres</option></select>
+        <button id="clearFilters">Filter zurücksetzen</button>
+      </div>
+      <table id="dvdTable">
+        <thead>
+          <tr>
+            <th>Cover</th><th>Titel</th><th>Genre</th><th>Jahr</th><th>Hauptdarsteller</th><th>Musik</th><th>Länge</th><th>Drehort</th><th>Regal</th><th>Aktion</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <template id="rowTpl">
+    <tr>
+      <td class="coverCell"><img class="coverImg" /></td>
+      <td class="titleCell"></td>
+      <td class="genreCell"></td>
+      <td class="yearCell"></td>
+      <td class="actorsCell"></td>
+      <td class="musicCell"></td>
+      <td class="lengthCell"></td>
+      <td class="locationCell"></td>
+      <td class="shelfCell"></td>
+      <td class="actionsCell">
+        <button class="editBtn">Edit</button>
+        <button class="delBtn">Löschen</button>
+      </td>
+    </tr>
+  </template>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js').catch(()=>{/*sw failed*/});
+    }
+  </script>
+</body>
+</html>
